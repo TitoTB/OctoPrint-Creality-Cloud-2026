@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.12 — 2026-12-28
+
+- Use the supported administrative permission on OctoPrint 1.4+ and 2.0, retaining the legacy permission guard on older installations.
+- Send activation requests through the OctoPrint JavaScript client so CSRF protection works without exempting the endpoint.
+- Add regression coverage for permission selection and denied access; retain the virtual-printer timing and pause/resume tests.
+- Verify package installation, plugin discovery, initialization and administrative endpoints with OctoPrint 1.11.7 and 2.0.3 in isolated environments.
+
 ## 1.0.11 — 2026-12-28
 
 - Simplify the help text below the virtual-printer timing setting: "Solo se aplica al puerto VIRTUAL, no afecta a impresoras físicas."

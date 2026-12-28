@@ -10,6 +10,10 @@ You need a [Creality Cloud](https://www.crealitycloud.com/) account to connect O
 
 ## Updates and virtual-printer timing
 
+Version **1.0.12** fixes plugin loading on OctoPrint 2.0, including 2.0.3, while retaining the administrative permission guard on older installations. Activation requests use OctoPrint's client to include CSRF protection.
+
+If the plugin disappeared after upgrading OctoPrint, install the [1.0.12 release](https://github.com/TitoTB/OctoPrint-Creality-Cloud-2026/archive/refs/tags/v1.0.12.zip) from **Settings → Plugin Manager → Get More → from URL**, then restart OctoPrint. A plugin that cannot load may not register its automatic update check. Reinstalling the release does not require deleting the plugin's data or regenerating the activation key.
+
 Version 1.0.10 fixes retained print errors and pause/resume synchronization. OctoPrint's Software Update plugin checks GitHub releases; the updated bridge downloads the exact release tag.
 
 For virtual printers, an optional setting under **Settings → Creality Cloud 2026** follows the slicer's `TIME_ELAPSED` timeline. It is disabled by default and applies only to the `VIRTUAL` port and newly imported G-code files containing those markers. Reimport files saved before enabling it. Active time excludes pauses; a print that already takes longer than its estimate is not accelerated.
@@ -20,7 +24,7 @@ Read the [release changes](CHANGELOG.md), [timing setup and test results](REALTI
 
 1. Copy the following plugin link.
 
-[Download version 1.0.11](https://github.com/TitoTB/OctoPrint-Creality-Cloud-2026/archive/refs/tags/v1.0.11.zip)
+[Download version 1.0.12](https://github.com/TitoTB/OctoPrint-Creality-Cloud-2026/archive/refs/tags/v1.0.12.zip)
 
 2. Paste and install the plugin link via the bundled "Plugin Manager" on OctoPrint.
 

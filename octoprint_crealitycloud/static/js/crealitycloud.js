@@ -60,13 +60,10 @@ $(function () {
         return;
       }
 
-      $.ajax({
-        type: "POST",
-        contentType: "application/json; charset=utf-8",
-        url: PLUGIN_BASEURL + "crealitycloud/get_token",
-        data: JSON.stringify({ token: token }),
-        dataType: "json",
-        success: function (data) {
+      // The OctoPrint client adds the CSRF token required by OctoPrint 2.0.
+      // Keep the relative path so installations below a URL prefix work too.
+      OctoPrint.postJson("plugin/crealitycloud/get_token", { token: token })
+        .done(function (data) {
           if (data.code == 0){
             self.isAcitived(true);
             self.getStatus(true)
@@ -75,11 +72,10 @@ $(function () {
             var details = self.formatActivationDetails(data.details);
             alert(message + (details ? "\n\n" + details : "") + "\n\nCheck octoprint.log for the full Creality Cloud response.");
           }
-        },
-        error: function (xhr) {
+        })
+        .fail(function (xhr) {
           alert("Creality Cloud activation request failed. Check octoprint.log for details.");
-        }
-      });
+        });
     };
 
     document.getElementById("token_file_input").addEventListener("change",function () {

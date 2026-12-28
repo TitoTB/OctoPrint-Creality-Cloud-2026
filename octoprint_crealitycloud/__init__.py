@@ -10,7 +10,14 @@ import octoprint.plugin
 import requests
 from flask import request, Response
 
-from octoprint.server import admin_permission
+# The server-level alias was removed in OctoPrint 2.0. Use the supported
+# permission on 1.4+ and retain the original guard on older installations.
+try:
+    from octoprint.access.permissions import Permissions
+except ImportError:
+    from octoprint.server import admin_permission
+else:
+    admin_permission = Permissions.ADMIN
 from .crealitycloud import CrealityCloud
 from .cxhttp import CrealityAPI, CrealityAPIError
 from .virtual_realtime import VirtualRealtime

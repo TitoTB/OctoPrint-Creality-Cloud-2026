@@ -1,0 +1,12 @@
+# Changelog
+
+## 1.0.10 — 2026-12-28
+
+- Clear retained cancellation errors when a new print starts and on successful completion, while preserving hardware faults for diagnosis.
+- Synchronize confirmed pause/resume events with Creality Cloud without issuing duplicate OctoPrint commands.
+- Add an optional real-time mode for the VIRTUAL port. New G-code imports with TIME_ELAPSED markers follow the slicer's timeline; pauses are excluded from active time. The option is disabled by default and does not apply to physical serial ports.
+- Accept sub-millisecond slicer rounding differences while keeping the virtual timeline monotonic.
+- Download software updates from the exact GitHub release tag.
+- Add regression tests and document the successful short-plate virtual-printer trial.
+
+See [REALTIME_TESTING.md](REALTIME_TESTING.md) for setup, requirements and measured results, and [ROADMAP.md](ROADMAP.md) for the future OctoPrint-to-cloud investigation.

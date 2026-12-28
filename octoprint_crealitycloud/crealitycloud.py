@@ -14,6 +14,7 @@ from .config import CrealityConfig
 from .crealityprinter import CrealityPrinter, ErrorCode
 from .crealitytb import ThingsBoard
 from .cxhttp import CrealityAPI
+from .print_errors import begin_job, finish_job
 
 class ProgressMonitor(PrinterCallback):
     def __init__(self, *args, **kwargs):
@@ -445,6 +446,7 @@ class CrealityCloud(object):
             self._aliprinter.connect = 0
 
         elif event == Events.PRINT_STARTED:
+            begin_job(self._aliprinter)
 
             if self._aliprinter.is_cloud_print:
                 self._aliprinter.mcu_is_print = 0
@@ -455,7 +457,7 @@ class CrealityCloud(object):
                 self._aliprinter.printStartTime = ts
                 self._aliprinter.mcu_is_print = 1
 
-            self._aliprinter.state = 1
+            self._aliprinter.sync_pause_state(False)
             self.print_path = payload["path"]
             self.print_origin = payload["origin"]
             self._progress.reset()
@@ -497,10 +499,10 @@ class CrealityCloud(object):
                     self._logger.error(f"remove temp file fail! ERROR:{e}")
 
         elif event == Events.PRINT_PAUSED:
-            self._aliprinter.pause = 1
+            self._aliprinter.sync_pause_state(True)
 
         elif event == Events.PRINT_RESUMED:
-            self._aliprinter.pause = 0
+            self._aliprinter.sync_pause_state(False)
 
         elif event == Events.PRINT_CANCELLED:
             if self._aliprinter.is_cloud_print:
@@ -516,6 +518,7 @@ class CrealityCloud(object):
                 self._aliprinter.printId = ""
 
         elif event == Events.PRINT_DONE:
+            finish_job(self._aliprinter)
             if self._aliprinter.is_cloud_print:
                 self._aliprinter.is_cloud_print = False
 

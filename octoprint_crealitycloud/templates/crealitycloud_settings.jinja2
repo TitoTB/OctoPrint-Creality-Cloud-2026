@@ -1,6 +1,15 @@
 <br>
 <h2>CrealityCloud-Octoprint Plugin</h2>
 <hr>
+<fieldset>
+  <legend>Impresora virtual</legend>
+  <label class="checkbox">
+    <input type="checkbox" data-bind="checked: settingsViewModel.settings.plugins.crealitycloud.virtual_realtime_enabled">
+    Tiempo real: seguir la duración estimada del laminador
+  </label>
+  <p class="muted">Solo se aplica al puerto VIRTUAL y a archivos nuevos con los tiempos del laminador. Vuelve a importar los archivos anteriores después de activar esta opción. Permite pausar y cancelar; no afecta a impresoras físicas.</p>
+</fieldset>
+<hr>
 <div class="container_fluid" id="bindPage_success" data-bind="text: activedMsg, visible: isAcitived()">
 </div>
 

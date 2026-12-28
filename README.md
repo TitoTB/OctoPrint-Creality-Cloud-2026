@@ -8,11 +8,19 @@ The main goal of this fork is to be able to connect non-WiFi printers (such as E
 
 You need a [Creality Cloud](https://www.crealitycloud.com/) account to connect OctoPrint and Creality Cloud App.
 
+## Updates and virtual-printer timing
+
+Version 1.0.10 fixes retained print errors and pause/resume synchronization. OctoPrint's Software Update plugin checks GitHub releases; the updated bridge downloads the exact release tag.
+
+For virtual printers, an optional setting under **Settings → Creality Cloud 2026** follows the slicer's `TIME_ELAPSED` timeline. It is disabled by default and applies only to the `VIRTUAL` port and newly imported G-code files containing those markers. Reimport files saved before enabling it. Active time excludes pauses; a print that already takes longer than its estimate is not accelerated.
+
+Read the [release changes](CHANGELOG.md), [timing setup and test results](REALTIME_TESTING.md), and [future investigation](ROADMAP.md).
+
 ## **Setup Creality Cloud Plugin on OctoPrint:**
 
 1. Copy the following plugin link.
 
-[https://github.com/TitoTB/OctoPrint-Creality-Cloud-2026/archive/refs/heads/main.zip](https://github.com/TitoTB/OctoPrint-Creality-Cloud-2026/archive/refs/heads/main.zip)
+[Download version 1.0.10](https://github.com/TitoTB/OctoPrint-Creality-Cloud-2026/archive/refs/tags/v1.0.10.zip)
 
 2. Paste and install the plugin link via the bundled "Plugin Manager" on OctoPrint.
 

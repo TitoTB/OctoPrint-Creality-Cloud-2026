@@ -7,6 +7,7 @@
 $(function () {
   function CrealitycloudViewModel(parameters) {
     var self = this;
+    self.settingsViewModel = parameters[0];
     self.isAcitived = ko.observable(false);
     self.activedMsg = ko.observable("");
     self.appdownloadUrl = ko.observable("");

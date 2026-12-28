@@ -13,6 +13,7 @@ from flask import request, Response
 from octoprint.server import admin_permission
 from .crealitycloud import CrealityCloud
 from .cxhttp import CrealityAPI, CrealityAPIError
+from .virtual_realtime import VirtualRealtime
 class CrealitycloudPlugin(
     octoprint.plugin.StartupPlugin,
     octoprint.plugin.TemplatePlugin,
@@ -33,13 +34,12 @@ class CrealitycloudPlugin(
         self.printing_befor_connect = True
 
     def initialize(self):
+        self._virtual_realtime = VirtualRealtime(self)
         self._crealitycloud = CrealityCloud(self)
         self._cxapi = CrealityAPI()
 
     def get_settings_defaults(self):
-        return {
-            # put your plugin's default settings here
-        }
+        return {"virtual_realtime_enabled": False}
 
     ##~~ def on_after_startup(self):
     def on_after_startup(self):
@@ -47,7 +47,17 @@ class CrealitycloudPlugin(
         self._crealitycloud.on_start()
 
     def on_event(self, event, payload):
+        self._virtual_realtime.on_event(event, payload)
         self._crealitycloud.on_event(event, payload)
+
+    def preprocess_virtual_timeline(self, path, file_object, **kwargs):
+        return self._virtual_realtime.preprocess(path, file_object, **kwargs)
+
+    def pace_virtual_atcommand(self, *args, **kwargs):
+        return self._virtual_realtime.on_atcommand(*args, **kwargs)
+
+    def pace_virtual_sending(self, *args, **kwargs):
+        return self._virtual_realtime.on_sending(*args, **kwargs)
 
     ##~~ Softwareupdate hook
     def on_print_progress(self, storage, path, progress):
@@ -67,7 +77,7 @@ class CrealitycloudPlugin(
                 "repo": "OctoPrint-Creality-Cloud-2026",
                 "current": self._plugin_version,
                 # update method: pip
-                "pip": "https://github.com/TitoTB/OctoPrint-Creality-Cloud-2026/archive/refs/heads/main.zip",
+                "pip": "https://github.com/TitoTB/OctoPrint-Creality-Cloud-2026/archive/refs/tags/{target_version}.zip",
             }
         }
 
@@ -222,4 +232,7 @@ def __plugin_load__():
         "octoprint.plugin.softwareupdate.check_config": __plugin_implementation__.get_update_information,
         "octoprint.comm.protocol.gcode.sent": __plugin_implementation__.gCodeHandlerSent,
         "octoprint.comm.protocol.gcode.received": __plugin_implementation__.gCodeHandlerreceived,
+        "octoprint.filemanager.preprocessor": __plugin_implementation__.preprocess_virtual_timeline,
+        "octoprint.comm.protocol.atcommand.sending": __plugin_implementation__.pace_virtual_atcommand,
+        "octoprint.comm.protocol.gcode.sending": __plugin_implementation__.pace_virtual_sending,
     }

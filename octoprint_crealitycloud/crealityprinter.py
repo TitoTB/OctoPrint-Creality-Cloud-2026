@@ -60,6 +60,7 @@ class CrealityPrinter(object):
         self.Filemanager = self._filecontrol.Filemanager
         self._boxVersion = "rasp_v2.11b03"
         self._state = -1
+        self._error = 0
         self._stop = 0
         self._pause = 0
         self._connected = 0
@@ -337,7 +338,10 @@ class CrealityPrinter(object):
     @error.setter
     def error(self, v):
         self._error = v
-        self._logger.warning(f"post error:{self._error}")
+        if self._error:
+            self._logger.warning(f"post error:{self._error}")
+        else:
+            self._logger.debug("Clearing previous print error")
         self._attributes_msg["err"] = self._error
 
     @connect.setter
@@ -348,6 +352,12 @@ class CrealityPrinter(object):
     @property
     def pause(self):
         return self._pause
+
+    def sync_pause_state(self, paused):
+        """Publish a confirmed OctoPrint event without issuing another command."""
+        self._pause = int(bool(paused))
+        self._attributes_msg["pause"] = self._pause
+        self.state = 5 if paused else 1
 
     @pause.setter
     def pause(self, v):

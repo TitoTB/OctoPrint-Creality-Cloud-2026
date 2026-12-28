@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.11 — 2026-12-28
+
+- Simplify the help text below the virtual-printer timing setting: "Solo se aplica al puerto VIRTUAL, no afecta a impresoras físicas."
+
 ## 1.0.10 — 2026-12-28
 
 - Clear retained cancellation errors when a new print starts and on successful completion, while preserving hardware faults for diagnosis.

@@ -20,7 +20,7 @@ Read the [release changes](CHANGELOG.md), [timing setup and test results](REALTI
 
 1. Copy the following plugin link.
 
-[Download version 1.0.10](https://github.com/TitoTB/OctoPrint-Creality-Cloud-2026/archive/refs/tags/v1.0.10.zip)
+[Download version 1.0.11](https://github.com/TitoTB/OctoPrint-Creality-Cloud-2026/archive/refs/tags/v1.0.11.zip)
 
 2. Paste and install the plugin link via the bundled "Plugin Manager" on OctoPrint.
 
